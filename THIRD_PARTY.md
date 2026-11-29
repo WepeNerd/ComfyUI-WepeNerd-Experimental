@@ -1,5 +1,13 @@
 # Third-party attribution
 
+The KandinskySR transformer adapter, calibrated strengths and tile blending
+follow [Kandinsky ImageSR 2.0](https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0)
+and its official Python runtime, copyright 2026 gen-ai-team.
+The runtime's MIT license is included in `licenses/kandinsky-image-sr-LICENSE`.
+The transformer weights use MIT and the FLUX.1-schnell VAE uses Apache-2.0.
+[Fill's ComfyUI integration](https://github.com/filliptm/ComfyUI-FL-KandinskySR)
+provided a reference for using ComfyUI's model manager and VAE.
+
 The RefMod single-latent container, native reference block layout, photo-stack
 encoding, and chunked audio approach in `refmod_core.py` and `refmod_node.py` are
 adapted from Luisa (luisacaotica), copyright 2026, MIT License.

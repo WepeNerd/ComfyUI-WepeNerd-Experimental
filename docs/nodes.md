@@ -1,5 +1,46 @@
 # Experimental node guide
 
+## KandinskySR Upscale
+
+Connect **Load Image → KandinskySR Upscale (WepeNerd) → Preview Image**. The node
+is under `WepeNerd/Image`. Choose **2x** or **4x** to enlarge, or **1x (enhance)**
+to restore detail at the original size. Creativity **4** is the model default.
+Turn it down for fidelity or up for new texture.
+
+The first BF16 run can fetch the transformer and FLUX VAE when you enable
+**download missing weights** under advanced settings (7.54 GiB combined).
+Subsequent runs use the local files. This requires a BF16-capable CUDA GPU,
+a recent ComfyUI with native Kandinsky 5 support, and `huggingface_hub` for
+downloads. The node uses ComfyUI's VAE, attention and memory manager.
+With the standard execution cache, changing the image, scale or creativity
+reuses the loaded model.
+
+For offline setup, use the two `diffusion_pytorch_model.safetensors` files from
+the [supported model revision](https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0/tree/7b97cf49816622f60b1b5282dab0e1d24b553171).
+Keep their `transformer/` and `vae/` directories under
+`models/kandinsky_sr/Kandinsky-ImageSR-2.0/`, or rename the files to
+`models/diffusion_models/Kandinsky-ImageSR-2.0-BF16.safetensors` and
+`models/vae/Kandinsky-ImageSR-2.0-VAE.safetensors`. Configured extra model
+paths for those categories and `kandinsky_sr` are searched too.
+
+**INT8 ConvRot** uses a smaller local transformer and the same VAE. Run the
+following from your ComfyUI directory using its Python environment, then
+select **INT8 ConvRot** in the node's advanced settings.
+
+```sh
+python custom_nodes/ComfyUI-WepeNerd-Experimental/tools/convert_kandinsky_sr.py models/kandinsky_sr/Kandinsky-ImageSR-2.0/transformer/diffusion_pytorch_model.safetensors models/diffusion_models/Kandinsky-ImageSR-2.0-INT8-ConvRot.safetensors
+```
+
+The converter uses Comfy Kitchen's 256-channel ConvRot and per-output-row INT8
+scales on the 300 attention and feed-forward projections. It preserves the
+other tensors at source precision. INT8 inference requires native ComfyUI
+INT8 ConvRot support.
+
+The node processes one 1024-pixel output tile at a time. **Overlap** defaults
+to 25%. Increase it if a tile boundary is visible. Batch images are processed
+in order, and RGBA alpha is resized separately. The output batch and tile
+blending use system RAM, which grows with the output dimensions.
+
 ## Load OBJ
 
 

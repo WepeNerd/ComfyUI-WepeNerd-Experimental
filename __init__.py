@@ -3,6 +3,7 @@
 from .product_placement_node import WN_LoadOBJ
 from .product_placement_node import WN_3DProductPlacement
 from .video_frame_count_node import WN_VideoExactFramesFPS
+from .kandinsky_sr_node import WN_KandinskySRUpscale, WN_KandinskySRLoad, WN_KandinskySRRun
 from .long_video_node import WN_LoadLongVideo, register_long_video_routes
 from .product_placement_node import _register_3d_routes
 from .bottle_placeholder_node import WN_BottlePlaceholder
@@ -10,6 +11,9 @@ from .refmod_node import WN_H3RefModCreate, WN_H3RefModPreview, WN_H3RefModAudio
 
 WEB_DIRECTORY = "./js"
 NODE_CLASS_MAPPINGS = {
+    'WN_KandinskySRUpscale': WN_KandinskySRUpscale,
+    'WN_KandinskySRLoad': WN_KandinskySRLoad,
+    'WN_KandinskySRRun': WN_KandinskySRRun,
     'WN_LoadOBJ': WN_LoadOBJ,
     'WN_3DProductPlacement': WN_3DProductPlacement,
     'WN_BottlePlaceholder': WN_BottlePlaceholder,
@@ -23,6 +27,7 @@ NODE_CLASS_MAPPINGS = {
     'WN_H3RefModApply': WN_H3RefModApply,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
+    "WN_KandinskySRUpscale": "KandinskySR Upscale (WepeNerd)",
     "WN_LoadOBJ": "Load OBJ (WepeNerd)",
     "WN_3DProductPlacement": "3D Product Placement (WepeNerd)",
     "WN_BottlePlaceholder": "Bottle Placeholder (WepeNerd)",

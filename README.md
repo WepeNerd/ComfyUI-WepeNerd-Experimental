@@ -6,6 +6,7 @@ they mature; this package carries a lower stability commitment.
 
 | Tool | What it does | Extra requirements |
 |---|---|---|
+| **[KandinskySR Upscale](docs/nodes.md#kandinskysr-upscale)** | Enhance at 1× or upscale 2× and 4× with one image connection | BF16-capable CUDA GPU and Kandinsky ImageSR 2.0 weights |
 | **Load OBJ** | Load an OBJ model and render a clay preview | Python 3D libraries and working OpenGL |
 | **3D Product Placement** | Position a clay object over an image and output a composite and mask | Python 3D libraries and working OpenGL |
 | **Bottle Placeholder** | Draw a body-and-neck bottle guide in perspective over an image, with an interactive viewport | None |

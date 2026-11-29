@@ -2,6 +2,9 @@
   "package": "ComfyUI-WepeNerd-Experimental",
   "source_commit": "41d75b3a4611d7aabac7f50444aa78eb07bdcbfe",
   "nodes": {
+    "WN_KandinskySRUpscale": "kandinsky_sr_node",
+    "WN_KandinskySRLoad": "kandinsky_sr_node",
+    "WN_KandinskySRRun": "kandinsky_sr_node",
     "WN_LoadOBJ": "product_placement_node",
     "WN_3DProductPlacement": "product_placement_node",
     "WN_BottlePlaceholder": "bottle_placeholder_node",
